@@ -1,4 +1,5 @@
 import { FlatCompat } from '@eslint/eslintrc';
+import checkFile from 'eslint-plugin-check-file';
 // @ts-ignore -- no types for this plugin
 import drizzle from 'eslint-plugin-drizzle';
 import tseslint from 'typescript-eslint';
@@ -61,6 +62,29 @@ export default tseslint.config(
          parserOptions: {
             projectService: true,
          },
+      },
+   },
+   {
+      files: ['src/**/*.*'],
+      plugins: {
+         'check-file': checkFile,
+      },
+      rules: {
+         'check-file/filename-naming-convention': [
+            'error',
+            {
+               '**/*.{ts,tsx}': 'KEBAB_CASE',
+            },
+            {
+               ignoreMiddleExtensions: true,
+            },
+         ],
+         'check-file/folder-naming-convention': [
+            'error',
+            {
+               'src/**': 'NEXT_JS_APP_ROUTER_CASE',
+            },
+         ],
       },
    }
 );
