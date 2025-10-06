@@ -2,6 +2,7 @@ import { FlatCompat } from '@eslint/eslintrc';
 import checkFile from 'eslint-plugin-check-file';
 // @ts-ignore -- no types for this plugin
 import drizzle from 'eslint-plugin-drizzle';
+import nPlugin from 'eslint-plugin-n';
 import tseslint from 'typescript-eslint';
 
 const compat = new FlatCompat({
@@ -17,6 +18,7 @@ export default tseslint.config(
       files: ['**/*.ts', '**/*.tsx'],
       plugins: {
          drizzle,
+         n: nPlugin,
       },
       extends: [
          ...tseslint.configs.recommended,
@@ -52,6 +54,7 @@ export default tseslint.config(
          // my custom rules
          'prefer-arrow-callback': 'error',
          'prefer-template': 'error',
+         'n/no-process-env': ['error'],
       },
    },
    {
