@@ -3,6 +3,8 @@ import checkFile from 'eslint-plugin-check-file';
 // @ts-ignore -- no types for this plugin
 import drizzle from 'eslint-plugin-drizzle';
 import nPlugin from 'eslint-plugin-n';
+import reactCompiler from 'eslint-plugin-react-compiler';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 const compat = new FlatCompat({
@@ -13,12 +15,15 @@ export default tseslint.config(
    {
       ignores: ['.next'],
    },
-   ...compat.extends('next/core-web-vitals'),
+   // to prevent circular dependency issue
+   // ...compat.extends('next/core-web-vitals', 'next/typescript'),
    {
       files: ['**/*.ts', '**/*.tsx'],
       plugins: {
          drizzle,
          n: nPlugin,
+         'react-hooks': reactHooks,
+         'react-compiler': reactCompiler,
       },
       extends: [
          ...tseslint.configs.recommended,
@@ -54,7 +59,12 @@ export default tseslint.config(
          // my custom rules
          'prefer-arrow-callback': 'error',
          'prefer-template': 'error',
+
          'n/no-process-env': ['error'],
+
+         'react-hooks/rules-of-hooks': 'error',
+         'react-hooks/exhaustive-deps': 'warn',
+         'react-compiler/react-compiler': 'error',
       },
    },
    {
