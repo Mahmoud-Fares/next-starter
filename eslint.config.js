@@ -1,10 +1,11 @@
 import { FlatCompat } from '@eslint/eslintrc';
 import checkFile from 'eslint-plugin-check-file';
-// @ts-ignore -- no types for this plugin
+// @ts-expect-error -- no types for this plugin
 import drizzle from 'eslint-plugin-drizzle';
 import nPlugin from 'eslint-plugin-n';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 const compat = new FlatCompat({
@@ -17,6 +18,7 @@ export default tseslint.config(
    },
    // to prevent circular dependency issue
    // ...compat.extends('next/core-web-vitals', 'next/typescript'),
+   ...compat.extends('next/typescript'),
    {
       files: ['**/*.ts', '**/*.tsx'],
       plugins: {
@@ -24,6 +26,7 @@ export default tseslint.config(
          n: nPlugin,
          'react-hooks': reactHooks,
          'react-compiler': reactCompiler,
+         'react-refresh': reactRefresh,
       },
       extends: [
          ...tseslint.configs.recommended,
@@ -65,6 +68,11 @@ export default tseslint.config(
          'react-hooks/rules-of-hooks': 'error',
          'react-hooks/exhaustive-deps': 'warn',
          'react-compiler/react-compiler': 'error',
+
+         'react-refresh/only-export-components': [
+            'warn',
+            { allowConstantExport: true },
+         ],
       },
    },
    {
