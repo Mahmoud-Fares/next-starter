@@ -3,6 +3,7 @@ import checkFile from 'eslint-plugin-check-file';
 // @ts-expect-error -- no types for this plugin
 import drizzle from 'eslint-plugin-drizzle';
 import nPlugin from 'eslint-plugin-n';
+import { projectStructurePlugin } from 'eslint-plugin-project-structure';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
@@ -14,7 +15,7 @@ const compat = new FlatCompat({
 
 export default tseslint.config(
    {
-      ignores: ['.next'],
+      ignores: ['.next', '**/*.css'],
    },
    // to prevent circular dependency issue
    // ...compat.extends('next/core-web-vitals', 'next/typescript'),
@@ -27,6 +28,11 @@ export default tseslint.config(
          'react-hooks': reactHooks,
          'react-compiler': reactCompiler,
          'react-refresh': reactRefresh,
+         'project-structure': projectStructurePlugin,
+      },
+      settings: {
+         'project-structure/independent-modules-config-path':
+            'independentModules.json',
       },
       extends: [
          ...tseslint.configs.recommended,
@@ -73,6 +79,8 @@ export default tseslint.config(
             'warn',
             { allowConstantExport: true },
          ],
+
+         'project-structure/independent-modules': 'error',
       },
    },
    {

@@ -1,0 +1,70 @@
+{
+   "modules": [
+      {
+         "name": "App folder",
+         "pattern": "src/app/**",
+         "allowImportsFrom": [
+            "src/app/**",
+            "{sharedImports}",
+            "src/features/**"
+         ]
+      },
+
+      {
+         "name": "Features",
+         "pattern": "src/features/**",
+         "allowImportsFrom": [
+            "{family_3}/**",
+            "{sharedImports}",
+            "{featurePublicApis}"
+         ],
+         "errorMessage": "🔥 A feature can only import items from shared folders, its own feature, or the public API (index.ts) of other features. 🔥"
+      },
+
+      {
+         "name": "Shared",
+         "pattern": "src/shared/**",
+         "allowImportsFrom": ["{sharedImports}"],
+         "errorMessage": "🔥 Shared folders can't import items from the `features` or `app` folders. 🔥"
+      },
+
+      {
+         "name": "Server",
+         "pattern": "src/server/**",
+         "allowImportsFrom": ["{sharedImports}"],
+         "errorMessage": "🔥 Server folders can only import items from shared folders 🔥"
+      },
+
+      {
+         "name": "Trpc",
+         "pattern": "src/trpc/**",
+         "allowImportsFrom": ["{sharedImports}"],
+         "errorMessage": "🔥 Trpc folders can only import items from shared folders 🔥"
+      },
+
+      {
+         "name": "Styles",
+         "pattern": "src/styles/**",
+         "allowImportsFrom": ["src/styles/**"],
+         "errorMessage": "🔥 Styles folders can only import styles files 🔥"
+      },
+
+      {
+         "name": "Unknown files",
+         "pattern": [["src/**", "!src/*"]],
+         "allowImportsFrom": [],
+         "allowExternalImports": false,
+         "errorMessage": "🔥 This file is not specified as an independent module in `independentModules.jsonc`. 🔥"
+      }
+   ],
+   "reusableImportPatterns": {
+      "sharedImports": [
+         "src/shared/**",
+         "src/server/**",
+         "src/trpc/**",
+         "src/styles/**",
+         "src/env.js"
+      ],
+      "featurePublicApis": ["src/features/*/index.ts"]
+   }
+}
