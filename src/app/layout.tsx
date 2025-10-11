@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import { Geist } from 'next/font/google';
 
 import '@/styles/globals.css';
-import { TRPCReactProvider } from '@/trpc/react';
+import { TRPCReactProvider } from '@/trpc/client';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({
    children,
 }: Readonly<{ children: React.ReactNode }>) {
    return (
-      <html lang='en' className={`${geist.variable}`}>
+      <html lang='en' suppressHydrationWarning className={`${geist.variable}`}>
          <body>
             <TRPCReactProvider>{children}</TRPCReactProvider>
          </body>
