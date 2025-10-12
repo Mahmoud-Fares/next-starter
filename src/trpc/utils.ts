@@ -1,6 +1,6 @@
 import { type QueryClient } from '@tanstack/react-query';
 
-import { env } from '@/env';
+import { env } from '@/env/client';
 
 import { createQueryClient } from './query-client';
 
@@ -18,6 +18,7 @@ export const getQueryClient = () => {
 
 export function getBaseUrl() {
    if (typeof window !== 'undefined') return window.location.origin;
-   if (env.VERCEL_URL) return `https://${env.VERCEL_URL}`;
-   return `http://localhost:${env.PORT ?? 3000}`;
+   if (env.NEXT_PUBLIC_VERCEL_URL)
+      return `https://${env.NEXT_PUBLIC_VERCEL_URL}`;
+   return `http://localhost:${env.NEXT_PUBLIC_PORT ?? 3000}`;
 }

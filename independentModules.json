@@ -23,23 +23,14 @@
 
       {
          "name": "Shared",
-         "pattern": "src/shared/**",
+         "pattern": [
+            "src/shared/**",
+            "src/server/**",
+            "src/trpc/**",
+            "src/env/**"
+         ],
          "allowImportsFrom": ["{sharedImports}"],
          "errorMessage": "🔥 Shared folders can't import items from the `features` or `app` folders. 🔥"
-      },
-
-      {
-         "name": "Server",
-         "pattern": "src/server/**",
-         "allowImportsFrom": ["{sharedImports}"],
-         "errorMessage": "🔥 Server folders can only import items from shared folders 🔥"
-      },
-
-      {
-         "name": "Trpc",
-         "pattern": "src/trpc/**",
-         "allowImportsFrom": ["{sharedImports}"],
-         "errorMessage": "🔥 Trpc folders can only import items from shared folders 🔥"
       },
 
       {
@@ -63,7 +54,7 @@
          "src/server/**",
          "src/trpc/**",
          "src/styles/**",
-         "src/env.js"
+         "src/env/**"
       ],
       "featurePublicApis": ["src/features/*/index.ts"]
    }

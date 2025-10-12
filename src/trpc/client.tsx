@@ -7,7 +7,7 @@ import { httpBatchStreamLink, loggerLink } from '@trpc/client';
 import { createTRPCReact } from '@trpc/react-query';
 import SuperJSON from 'superjson';
 
-import { env } from '@/env';
+import { env } from '@/env/client';
 import { type AppRouter } from '@/server/api/root';
 
 import { getBaseUrl, getQueryClient } from './utils';
@@ -23,7 +23,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
          links: [
             loggerLink({
                enabled: (op) =>
-                  env.NODE_ENV === 'development' ||
+                  env.NEXT_PUBLIC_NODE_ENV === 'development' ||
                   (op.direction === 'down' && op.result instanceof Error),
             }),
             httpBatchStreamLink({
