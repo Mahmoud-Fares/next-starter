@@ -1,66 +1,94 @@
 import Link from 'next/link';
 
-import { HydrateClient, api } from '@/trpc/server';
-
-import { LatestPost } from './_components/post';
+import { HydrateClient } from '@/trpc/server';
 
 export default async function Home() {
-   const hello = await api.post.hello({ text: 'from tRPC' });
-
-   void api.post.getLatest.prefetch();
-   const posts = await api.post.getAll();
-
    return (
       <HydrateClient>
          <main className='flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white'>
-            <div className='container flex flex-col items-center justify-center gap-12 px-4 py-16'>
-               <h1 className='text-5xl font-extrabold tracking-tight sm:text-[5rem]'>
-                  Create <span className='text-[hsl(280,100%,70%)]'>T3</span>{' '}
-                  App
-               </h1>
-               <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8'>
+            <div className='container flex flex-col items-center justify-center gap-16 px-4 py-16'>
+               {/* Hero Section */}
+               <div className='flex flex-col items-center gap-6 text-center'>
+                  <h1 className='text-5xl font-extrabold tracking-tight sm:text-[5rem]'>
+                     My <span className='text-[hsl(280,100%,70%)]'>T3</span> App
+                  </h1>
+                  <p className='max-w-2xl text-lg text-balance text-white/80 sm:text-xl'>
+                     Production-ready Next.js starter with tRPC, Drizzle, and
+                     Better-Auth.
+                     <br className='hidden sm:block' />
+                     Built with feature-based architecture for scalable
+                     development.
+                  </p>
+               </div>
+
+               {/* Quick Start Cards */}
+               <div className='grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8'>
                   <Link
-                     className='flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 hover:bg-white/20'
+                     className='group flex flex-col gap-4 rounded-xl bg-white/10 p-6 transition-all hover:scale-102 hover:bg-white/20'
                      href='https://create.t3.gg/en/usage/first-steps'
                      target='_blank'
                   >
-                     <h3 className='text-2xl font-bold'>First Steps →</h3>
-                     <div className='text-lg'>
-                        Just the basics - Everything you need to know to set up
-                        your database and authentication.
+                     <h3 className='text-2xl font-bold'>
+                        First Steps{' '}
+                        <span className='inline-block transition-transform group-hover:translate-x-1'>
+                           →
+                        </span>
+                     </h3>
+                     <div className='text-base text-white/80'>
+                        Everything you need to know to set up your database and
+                        authentication.
                      </div>
                   </Link>
                   <Link
-                     className='flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 hover:bg-white/20'
+                     className='group flex flex-col gap-4 rounded-xl bg-white/10 p-6 transition-all hover:scale-102 hover:bg-white/20'
                      href='https://create.t3.gg/en/introduction'
                      target='_blank'
                   >
-                     <h3 className='text-2xl font-bold'>Documentation →</h3>
-                     <div className='text-lg'>
-                        Learn more about Create T3 App, the libraries it uses,
-                        and how to deploy it.
+                     <h3 className='text-2xl font-bold'>
+                        Documentation{' '}
+                        <span className='inline-block transition-transform group-hover:translate-x-1'>
+                           →
+                        </span>
+                     </h3>
+                     <div className='text-base text-white/80'>
+                        Learn more about the libraries used and how to deploy
+                        your application.
                      </div>
                   </Link>
                </div>
-               <div className='flex flex-col items-center gap-2'>
-                  <p className='text-2xl text-white'>
-                     {hello ? hello.greeting : 'Loading tRPC query...'}
-                  </p>
+
+               {/* Credits Section */}
+               <div className='flex flex-col items-center gap-6 text-center'>
+                  <h3 className='text-2xl font-semibold'>
+                     Inspired By <span className='text-red-400'>❤️</span>
+                  </h3>
+                  <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6'>
+                     <Link
+                        className='group rounded-xl bg-white/10 px-6 py-4 transition-all hover:scale-102 hover:bg-white/20'
+                        href='https://github.com/t3-oss/create-t3-app'
+                        target='_blank'
+                     >
+                        <h4 className='text-lg font-semibold'>
+                           Create T3 App{' '}
+                           <span className='inline-block transition-transform group-hover:translate-x-1'>
+                              →
+                           </span>
+                        </h4>
+                     </Link>
+                     <Link
+                        className='group rounded-xl bg-white/10 px-6 py-4 transition-all hover:scale-102 hover:bg-white/20'
+                        href='https://github.com/w3cj/next-start'
+                        target='_blank'
+                     >
+                        <h4 className='text-lg font-semibold'>
+                           CJ Syntax{' '}
+                           <span className='inline-block transition-transform group-hover:translate-x-1'>
+                              →
+                           </span>
+                        </h4>
+                     </Link>
+                  </div>
                </div>
-
-               <LatestPost />
-            </div>
-            <div className='w-max space-y-2 text-center'>
-               <p>All Posts:</p>
-
-               {posts.map((post) => (
-                  <p
-                     key={post.id}
-                     className='rounded-full bg-white/10 px-4 py-2 text-white'
-                  >
-                     {post.name}
-                  </p>
-               ))}
             </div>
          </main>
       </HydrateClient>
