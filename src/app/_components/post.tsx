@@ -1,10 +1,13 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { api } from '@/trpc/client';
 
 export function LatestPost() {
+   const router = useRouter();
+
    const [latestPost] = api.post.getLatest.useSuspenseQuery();
 
    const utils = api.useUtils();
@@ -13,6 +16,7 @@ export function LatestPost() {
       onSuccess: async () => {
          await utils.post.invalidate();
          setName('');
+         router.refresh();
       },
    });
 

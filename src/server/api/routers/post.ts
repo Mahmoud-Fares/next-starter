@@ -27,4 +27,6 @@ export const postRouter = createTRPCRouter({
 
       return post ?? null;
    }),
+
+   getAll: publicProcedure.query(({ ctx }) => ctx.db.query.posts.findMany()),
 });

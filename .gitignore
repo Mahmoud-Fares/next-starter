@@ -36,6 +36,9 @@ yarn-error.log*
 .env
 .env*.local
 
+# docker db volume
+db-data
+
 # vercel
 .vercel
 

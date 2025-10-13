@@ -6,14 +6,28 @@ import { env } from '@/env/server';
 import * as schema from './schema';
 
 /**
- * Cache the database connection in development. This avoids creating a new connection on every HMR
- * update.
+ * Cache the database connection in development. This avoids creating a new connection on every
+ * HMR (Hot Module Replacement) update.
+ *
  */
 const globalForDb = globalThis as unknown as {
-   conn: postgres.Sql | undefined;
+   connection: postgres.Sql | undefined;
 };
 
-const conn = globalForDb.conn ?? postgres(env.DATABASE_URL);
-if (env.NODE_ENV !== 'production') globalForDb.conn = conn;
+const connection =
+   globalForDb.connection ??
+   postgres(env.DATABASE_URL, {
+      max: env.DB_MIGRATING || env.DB_SEEDING ? 1 : undefined,
+      // eslint-disable-next-line @typescript-eslint/no-empty-function
+      onnotice: env.DB_SEEDING ? () => {} : undefined,
+   });
 
-export const db = drizzle(conn, { schema });
+if (env.NODE_ENV !== 'production') globalForDb.connection = connection;
+
+export const db = drizzle(connection, {
+   schema,
+   logger: true, // TODO: remove the logger in production
+   casing: 'snake_case',
+});
+
+export type DB = typeof db;

@@ -2,10 +2,13 @@ import Link from 'next/link';
 
 import { HydrateClient, api } from '@/trpc/server';
 
+import { LatestPost } from './_components/post';
+
 export default async function Home() {
    const hello = await api.post.hello({ text: 'from tRPC' });
 
-   // void api.post.getLatest.prefetch();
+   void api.post.getLatest.prefetch();
+   const posts = await api.post.getAll();
 
    return (
       <HydrateClient>
@@ -45,7 +48,19 @@ export default async function Home() {
                   </p>
                </div>
 
-               {/* <LatestPost /> */}
+               <LatestPost />
+            </div>
+            <div className='w-max space-y-2 text-center'>
+               <p>All Posts:</p>
+
+               {posts.map((post) => (
+                  <p
+                     key={post.id}
+                     className='rounded-full bg-white/10 px-4 py-2 text-white'
+                  >
+                     {post.name}
+                  </p>
+               ))}
             </div>
          </main>
       </HydrateClient>
