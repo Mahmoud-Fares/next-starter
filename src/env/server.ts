@@ -34,6 +34,10 @@ export const env = createEnv({
       NODE_ENV: z
          .enum(['development', 'test', 'production'])
          .default('development'),
+      GOOGLE_CLIENT_ID: z.string(),
+      GOOGLE_CLIENT_SECRET: z.string(),
+      GITHUB_CLIENT_ID: z.string(),
+      GITHUB_CLIENT_SECRET: z.string(),
    },
    experimental__runtimeEnv: process.env,
    skipValidation: !!process.env.SKIP_ENV_VALIDATION,
