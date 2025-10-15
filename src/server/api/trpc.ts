@@ -6,7 +6,8 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { initTRPC } from '@trpc/server';
+import { TRPCError, initTRPC } from '@trpc/server';
+import type { Auth } from 'better-auth';
 import superjson from 'superjson';
 import { ZodError } from 'zod';
 
@@ -24,9 +25,21 @@ import { db } from '@/server/db';
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers }) => {
+export const createTRPCContext = async (opts: {
+   headers: Headers;
+   auth: Auth;
+}) => {
+   const sessionPromise = await opts.auth.api.getSession({
+      headers: opts.headers,
+   });
+
+   const session = sessionPromise?.session;
+   const user = sessionPromise?.user;
+
    return {
       db,
+      session,
+      user,
       ...opts,
    };
 };
@@ -104,3 +117,26 @@ const timingMiddleware = t.middleware(async ({ next, path }) => {
  * are logged in.
  */
 export const publicProcedure = t.procedure.use(timingMiddleware);
+
+/**
+ * Protected (authenticated) procedure
+ *
+ * If you want a query or mutation to ONLY be accessible to logged in users, use this. It verifies
+ * the session & user are valid and guarantees `ctx.user & ctx.session` are not null.
+ *
+ * @see https://trpc.io/docs/procedures
+ */
+
+export const protectedProcedure = t.procedure
+   .use(timingMiddleware)
+   .use(({ ctx, next }) => {
+      if (!ctx.session || !ctx.user)
+         throw new TRPCError({ code: 'UNAUTHORIZED' });
+
+      return next({
+         ctx: {
+            user: ctx.user,
+            session: ctx.session,
+         },
+      });
+   });

@@ -4,10 +4,11 @@ import { cache } from 'react';
 import { createHydrationHelpers } from '@trpc/react-query/rsc';
 import 'server-only';
 
+import { auth } from '@/shared/lib/auth';
+
 import { type AppRouter, createCaller } from '@/server/api/root';
 import { createTRPCContext } from '@/server/api/trpc';
-
-import { createQueryClient } from './query-client';
+import { createQueryClient } from '@/trpc/query-client';
 
 /**
  * This wraps the `createTRPCContext` helper and provides the required context for the tRPC API when
@@ -19,6 +20,7 @@ const createContext = cache(async () => {
 
    return createTRPCContext({
       headers: heads,
+      auth,
    });
 });
 

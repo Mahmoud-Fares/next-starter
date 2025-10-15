@@ -1,6 +1,7 @@
 'use client';
 
-import { authClient } from '@/features/auth/client';
+import { authClient } from '@/shared/lib/auth-client';
+
 import { AuthActionButton } from '@/features/auth/components/auth-action-button';
 import {
    OAUTH_PROVIDERS,
