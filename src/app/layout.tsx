@@ -1,8 +1,9 @@
 import { type Metadata } from 'next';
 import { Geist } from 'next/font/google';
 
-import '@/styles/globals.css';
 import { TRPCReactProvider } from '@/trpc/client';
+
+import '@/styles/globals.css';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata: Metadata = {

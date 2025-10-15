@@ -3,8 +3,9 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
 import 'server-only';
 
-import { env } from '@/env/server';
 import { db } from '@/server/db';
+
+import { env } from '@/env/server';
 
 export const auth = betterAuth({
    database: drizzleAdapter(db, {

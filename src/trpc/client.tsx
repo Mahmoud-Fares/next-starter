@@ -7,8 +7,9 @@ import { httpBatchStreamLink, loggerLink } from '@trpc/client';
 import { createTRPCReact } from '@trpc/react-query';
 import SuperJSON from 'superjson';
 
-import { env } from '@/env/client';
 import { type AppRouter } from '@/server/api/root';
+
+import { env } from '@/env/client';
 
 import { getBaseUrl, getQueryClient } from './utils';
 
